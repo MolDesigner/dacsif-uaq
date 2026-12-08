@@ -23,12 +23,19 @@ const GRADES_ROUTE = {
   pharmchem: '/asignaturas/quimica-farmaceutica/calificaciones',
 }
 
+const COURSE_HERO_IMAGES = {
+  qo3: '/images/heroes/quimica-organica.webp',
+  pharmchem: '/images/heroes/quimica-farmaceutica.webp',
+  drugdesign: '/images/heroes/diseno-farmacos.webp',
+}
+
 export default function CourseDetailPage({ courseId }) {
   const bodyRef = useRef(null)
   useReveal(bodyRef)
 
   const course = ACTIVE_COURSES.find((c) => c.id === courseId) || ACTIVE_COURSES[0]
   const gradesPath = GRADES_ROUTE[course.id] || null
+  const heroImage = COURSE_HERO_IMAGES[course.id] || '/images/heroes/asignaturas.webp'
 
   return (
     <>
@@ -37,6 +44,7 @@ export default function CourseDetailPage({ courseId }) {
         eyebrow={`asignaturas/${course.code.toLowerCase()}`}
         title={course.name}
         subtitle={`${course.group} · ${course.schedule} · ${course.level}`}
+        image={heroImage}
         breadcrumbs={[
           { label: 'Asignaturas', to: '/asignaturas' },
           { label: course.name },

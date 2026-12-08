@@ -10,6 +10,11 @@ const COURSE_PATHS = {
   pharmchem: '/asignaturas/quimica-farmaceutica',
 }
 
+const COURSE_HERO_IMAGES = {
+  qo3: '/images/heroes/quimica-organica.webp',
+  pharmchem: '/images/heroes/quimica-farmaceutica.webp',
+}
+
 export default function GradesPage({ courseId }) {
   const bodyRef = useRef(null)
   useReveal(bodyRef)
@@ -17,6 +22,7 @@ export default function GradesPage({ courseId }) {
   const course = ACTIVE_COURSES.find((c) => c.id === courseId) || ACTIVE_COURSES[0]
   const grades = course.grades
   const backPath = COURSE_PATHS[course.id] || '/asignaturas'
+  const heroImage = COURSE_HERO_IMAGES[course.id] || '/images/heroes/asignaturas.webp'
 
   if (!grades) return null
 
@@ -27,6 +33,7 @@ export default function GradesPage({ courseId }) {
         eyebrow={`asignaturas/${course.code.toLowerCase()}/calificaciones`}
         title={`Calificaciones 2026-II · ${course.name}`}
         subtitle="Consulta en línea de promedios y consideraciones finales del semestre."
+        image={heroImage}
         breadcrumbs={[
           { label: 'Asignaturas', to: '/asignaturas' },
           { label: course.name, to: backPath },

@@ -44,6 +44,9 @@
   --viewport-line: rgb(30 58 95 / 0.06);
   --heading-from: #0f172a;
   --heading-to: #1e3a5f;
+  --hero-img-opacity: 0.46;
+  --hero-veil-x: linear-gradient(90deg, rgb(248 250 252 / 0.94) 0%, rgb(248 250 252 / 0.78) 44%, rgb(248 250 252 / 0.24) 100%);
+  --hero-veil-y: linear-gradient(180deg, rgb(248 250 252 / 0.28) 0%, rgb(248 250 252 / 0.08) 38%, rgb(248 250 252 / 0.84) 84%, #f8fafc 100%);
   --card-shadow:
     0 1px 2px rgb(15 23 42 / 0.04),
     0 12px 32px -16px rgb(15 23 42 / 0.16);
@@ -80,6 +83,9 @@
   --viewport-line: rgb(120 170 255 / 0.05);
   --heading-from: #f4f8ff;
   --heading-to: #8ea3bd;
+  --hero-img-opacity: 0.44;
+  --hero-veil-x: linear-gradient(90deg, rgb(5 8 15 / 0.93) 0%, rgb(5 8 15 / 0.74) 46%, rgb(5 8 15 / 0.26) 100%);
+  --hero-veil-y: linear-gradient(180deg, rgb(5 8 15 / 0.34) 0%, rgb(5 8 15 / 0.14) 38%, rgb(5 8 15 / 0.86) 84%, #05080f 100%);
   --card-shadow:
     0 0 0 1px rgb(140 180 255 / 0.04),
     0 16px 40px -20px rgb(0 0 0 / 0.7);

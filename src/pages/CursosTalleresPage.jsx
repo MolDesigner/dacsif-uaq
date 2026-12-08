@@ -44,6 +44,7 @@ export default function CursosTalleresPage() {
         eyebrow="cursos-talleres"
         title="Cursos-talleres"
         subtitle="Material disponible de los cursos y talleres impartidos."
+        image="/images/heroes/cursos-talleres.webp"
         breadcrumbs={[{ label: 'Cursos-talleres' }]}
       />
 

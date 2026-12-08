@@ -32,6 +32,7 @@ export default function AsignaturasPage() {
         eyebrow="asignaturas"
         title="Asignaturas"
         subtitle="Material electrónico de las clases impartidas en la Facultad de Química y el Posgrado en Ciencias Químico Biológicas, UAQ."
+        image="/images/heroes/asignaturas.webp"
         breadcrumbs={[{ label: 'Asignaturas' }]}
       />
 

@@ -285,6 +285,7 @@ export default function InvestigacionPage() {
         eyebrow="investigacion"
         title="Investigación"
         subtitle="Divulgación, entrevistas, líneas de investigación y publicaciones científicas del grupo DACSIF-UAQ."
+        image="/images/heroes/investigacion.webp"
         breadcrumbs={[{ label: 'Investigación' }]}
       />
 

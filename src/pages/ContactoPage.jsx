@@ -48,6 +48,7 @@ export default function ContactoPage() {
         eyebrow="contacto"
         title="Contacto"
         subtitle="Dr. Antonio Romo-Mancillas · Facultad de Química, Universidad Autónoma de Querétaro."
+        image="/images/heroes/contacto.webp"
         breadcrumbs={[{ label: 'Contacto' }]}
       />
 

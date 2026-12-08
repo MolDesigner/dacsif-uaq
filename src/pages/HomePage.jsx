@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, Building2, GraduationCap, Mail, Microscope, Smile } from 'lucide-react'
 import { CONTACT_INFO } from '../data/contact.js'
-import { DUR, EASE, MEDIA, STAGGER, gsap, useGSAP, useReveal } from '../lib/motion.js'
-import FlickeringGrid from '../components/magic/FlickeringGrid.jsx'
+import { useReveal } from '../lib/motion.js'
+import PageHero from '../components/PageHero.jsx'
 import MagicCard from '../components/magic/MagicCard.jsx'
 
 const CONTENT_CARDS = [
@@ -28,60 +28,18 @@ const CONTENT_CARDS = [
 ]
 
 export default function HomePage() {
-  const heroRef = useRef(null)
   const bodyRef = useRef(null)
   useReveal(bodyRef)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add(MEDIA.motion, () => {
-        gsap.fromTo(
-          '[data-home-hero]',
-          { y: 16, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: DUR.enter, ease: EASE.out, stagger: STAGGER.base },
-        )
-      })
-    },
-    { scope: heroRef },
-  )
-
   return (
     <>
-      {/* Hero fiel a la portada original con el sistema visual del portafolio */}
-      <section ref={heroRef} className="relative overflow-hidden border-b border-line">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_70%_at_70%_0%,black,transparent_78%)]"
-        >
-          <FlickeringGrid />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 h-[460px] w-[min(900px,140vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.12),rgb(4_120_87/0.06)_55%,transparent)] blur-2xl"
-        />
-
-        <div className="relative mx-auto max-w-6xl 2xl:max-w-7xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24 sm:pb-20">
-          <span
-            data-home-hero
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1 pr-3.5 pl-2 font-mono text-xs text-zinc-300"
-          >
-            <span className="flex size-4 items-center justify-center">
-              <span className="size-1.5 rounded-full bg-accent" />
-            </span>
-            DACSIF-UAQ · Facultad de Química
-          </span>
-
-          <h1
-            data-home-hero
-            className="text-gradient mt-6 max-w-4xl pb-1 text-4xl font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4rem] lg:leading-[1.06]"
-          >
-            Grupo de Diseño Asistido por Computadora y Síntesis de Fármacos
-          </h1>
-
-          <div data-home-hero className="spectrum-line mt-8 max-w-xs" aria-hidden="true" />
-        </div>
-      </section>
+      <PageHero
+        large
+        badge="DACSIF-UAQ · Facultad de Química"
+        title="Grupo de Diseño Asistido por Computadora y Síntesis de Fármacos"
+        image="/images/heroes/home.webp"
+        imagePosition="object-center"
+      />
 
       <div ref={bodyRef} className="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-14 sm:px-8 md:py-20">
         {/* Sección de bienvenida + bloque institucional (idéntico en contenido a /main) */}
