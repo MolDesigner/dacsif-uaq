@@ -1,27 +1,31 @@
-import Navbar from './components/Navbar.jsx'
-import Hero from './components/Hero.jsx'
-import Asignaturas from './components/Asignaturas.jsx'
-import CursosTalleres from './components/CursosTalleres.jsx'
-import Investigacion from './components/Investigacion.jsx'
-import Publicaciones from './components/Publicaciones.jsx'
-import Divulgacion from './components/Divulgacion.jsx'
-import Contacto from './components/Contacto.jsx'
-import Footer from './components/Footer.jsx'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import HomePage from './pages/HomePage.jsx'
+import AsignaturasPage from './pages/AsignaturasPage.jsx'
+import CourseDetailPage from './pages/CourseDetailPage.jsx'
+import GradesPage from './pages/GradesPage.jsx'
+import CursosTalleresPage from './pages/CursosTalleresPage.jsx'
+import InvestigacionPage from './pages/InvestigacionPage.jsx'
+import ContactoPage from './pages/ContactoPage.jsx'
 
 export default function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <Asignaturas />
-        <CursosTalleres />
-        <Investigacion />
-        <Publicaciones />
-        <Divulgacion />
-        <Contacto />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/asignaturas" element={<AsignaturasPage />} />
+          <Route path="/asignaturas/quimica-organica-3" element={<CourseDetailPage courseId="qo3" />} />
+          <Route path="/asignaturas/quimica-organica-3/calificaciones" element={<GradesPage courseId="qo3" />} />
+          <Route path="/asignaturas/quimica-farmaceutica" element={<CourseDetailPage courseId="pharmchem" />} />
+          <Route path="/asignaturas/quimica-farmaceutica/calificaciones" element={<GradesPage courseId="pharmchem" />} />
+          <Route path="/asignaturas/diseno-de-farmacos" element={<CourseDetailPage courseId="drugdesign" />} />
+          <Route path="/cursos-talleres" element={<CursosTalleresPage />} />
+          <Route path="/investigacion" element={<InvestigacionPage />} />
+          <Route path="/contacto" element={<ContactoPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   )
 }
