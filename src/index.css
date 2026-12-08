@@ -89,6 +89,13 @@
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-y: none;
+    }
   }
 
   body {
@@ -123,11 +130,16 @@
   [role="dialog"] {
     overscroll-behavior: contain;
   }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 button:active,
 a:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 p a:active {
@@ -246,6 +258,20 @@ p a:active {
 
   @starting-style {
     opacity: 0;
+  }
+}
+
+@utility popover-enter {
+  transform-origin: top left;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
   }
 }
 

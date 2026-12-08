@@ -153,7 +153,7 @@ export default function HomePage() {
                 <Smile className="size-4" aria-hidden="true" />
               </span>
               <p className="text-sm leading-relaxed text-zinc-300">
-                ¿Te quieres reír un poco?... Humor en el diseño de fármacos (en inglés):{' '}
+                ¿Te quieres reír un poco?… Humor en el diseño de fármacos (en inglés):{' '}
                 <a
                   href={CONTACT_INFO.humorUrl}
                   target="_blank"

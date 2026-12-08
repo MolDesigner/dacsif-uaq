@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Activity,
   ArrowUpRight,
@@ -9,8 +10,8 @@ import {
   ExternalLink,
   Headphones,
   HeartPulse,
+  Maximize2,
   Newspaper,
-  Play,
   Search,
   ShieldAlert,
   Tv,
@@ -23,11 +24,11 @@ import { useReveal } from '../lib/motion.js'
 import PageHero from '../components/PageHero.jsx'
 import MagicCard from '../components/magic/MagicCard.jsx'
 
-/* Videos en el orden exacto de la página original /main/research */
+/* Los 6 videos originales de /main/research reproducibles directamente en línea */
 const RESEARCH_VIDEOS = [
   {
     id: 'presencia-universitaria',
-    title: 'Entrevista en el programa "Presencia Universitaria"',
+    title: 'Entrevista en el programa «Presencia Universitaria»',
     platform: 'Google Drive',
     embedUrl: 'https://drive.google.com/file/d/1u2XSppS-FNPp1Yrx8K0gwulCLIKHvCNv/preview',
     externalUrl: 'https://drive.google.com/file/d/1u2XSppS-FNPp1Yrx8K0gwulCLIKHvCNv/view',
@@ -41,7 +42,7 @@ const RESEARCH_VIDEOS = [
   },
   {
     id: 'simposio-vi',
-    title: 'Participación en el VI Simposio "Tendencias en la búsqueda y desarrollo de fármacos" (noviembre 2020)',
+    title: 'Participación en el VI Simposio «Tendencias en la búsqueda y desarrollo de fármacos» (noviembre 2020)',
     platform: 'Google Drive',
     embedUrl: 'https://drive.google.com/file/d/1bTMAHLmVTW1i2W6Au8JKQYTrArKy0e8Y/preview',
     externalUrl: 'https://drive.google.com/file/d/1bTMAHLmVTW1i2W6Au8JKQYTrArKy0e8Y/view',
@@ -55,7 +56,7 @@ const RESEARCH_VIDEOS = [
   },
   {
     id: 'simposio-vii',
-    title: 'Participación en el VII Simposio "Tendencias en la búsqueda y desarrollo de fármacos" (junio 2021)',
+    title: 'Participación en el VII Simposio «Tendencias en la búsqueda y desarrollo de fármacos» (junio 2021)',
     platform: 'Google Drive',
     embedUrl: 'https://drive.google.com/file/d/1rKec3NPJmDW-pFiekjY1iYJU-w49vT5r/preview',
     externalUrl: 'https://drive.google.com/file/d/1rKec3NPJmDW-pFiekjY1iYJU-w49vT5r/view',
@@ -86,7 +87,6 @@ const YEAR_FILTERS = [
   { id: '2015-2020', label: '2015–2020' },
 ]
 
-/* Las 12 imágenes reales de la galería de /main/research */
 const RESEARCH_GALLERY = LAB_GALLERY.slice(1)
 
 function highlightLeader(authors) {
@@ -126,7 +126,7 @@ function VideoModal({ video, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="modal-panel hud w-full max-w-4xl overflow-hidden rounded-2xl border border-line bg-surface"
+        className="modal-panel hud w-full max-w-5xl overflow-hidden rounded-2xl border border-line bg-surface"
       >
         <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
           <div className="min-w-0">
@@ -143,10 +143,10 @@ function VideoModal({ video, onClose }) {
               className="hidden items-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs text-zinc-200 transition-ui hover:border-accent/40 sm:inline-flex"
             >
               Abrir en {video.platform}
-              <ExternalLink className="size-3.5" />
+              <ExternalLink className="size-3.5" aria-hidden="true" />
             </a>
-            <button type="button" onClick={requestClose} aria-label="Cerrar video" className="tool-btn">
-              <X className="size-4" />
+            <button type="button" onClick={requestClose} aria-label="Cerrar pantalla ampliada" className="tool-btn">
+              <X className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -154,7 +154,7 @@ function VideoModal({ video, onClose }) {
           <iframe
             src={video.embedUrl}
             title={video.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
             allowFullScreen
             className="h-full w-full border-0"
           />
@@ -196,7 +196,7 @@ function GalleryModal({ index, onChange, onClose }) {
         className="modal-panel relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-surface p-3 sm:p-4"
       >
         <div className="mb-3 flex items-center justify-between gap-4 px-1">
-          <p className="font-mono text-xs text-zinc-400">
+          <p className="font-mono text-xs text-zinc-400 tabular-nums">
             Imagen {String(index + 1).padStart(2, '0')} / {RESEARCH_GALLERY.length} · DACSIF-UAQ
           </p>
           <div className="flex items-center gap-1.5">
@@ -206,7 +206,7 @@ function GalleryModal({ index, onChange, onClose }) {
               aria-label="Imagen anterior"
               className="tool-btn"
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -214,15 +214,21 @@ function GalleryModal({ index, onChange, onClose }) {
               aria-label="Siguiente imagen"
               className="tool-btn"
             >
-              <ChevronRight className="size-4" />
+              <ChevronRight className="size-4" aria-hidden="true" />
             </button>
             <button type="button" onClick={requestClose} aria-label="Cerrar galería" className="tool-btn">
-              <X className="size-4" />
+              <X className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
         <div className="viewport flex items-center justify-center overflow-hidden p-2">
-          <img src={item.src} alt={item.alt} className="max-h-[74vh] w-auto rounded-md object-contain" />
+          <img
+            src={item.src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            className="max-h-[74vh] w-auto rounded-md object-contain"
+          />
         </div>
       </div>
     </div>
@@ -233,10 +239,26 @@ export default function InvestigacionPage() {
   const bodyRef = useRef(null)
   useReveal(bodyRef)
 
-  const [activeVideo, setActiveVideo] = useState(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [expandedVideo, setExpandedVideo] = useState(null)
   const [lightboxIndex, setLightboxIndex] = useState(null)
-  const [yearFilter, setYearFilter] = useState('all')
-  const [query, setQuery] = useState('')
+
+  const yearFilter = searchParams.get('year') || 'all'
+  const query = searchParams.get('q') || ''
+
+  const setYearFilter = (nextYear) => {
+    const next = new URLSearchParams(searchParams)
+    if (nextYear === 'all') next.delete('year')
+    else next.set('year', nextYear)
+    setSearchParams(next, { replace: true })
+  }
+
+  const setQuery = (nextQuery) => {
+    const next = new URLSearchParams(searchParams)
+    if (!nextQuery) next.delete('q')
+    else next.set('q', nextQuery)
+    setSearchParams(next, { replace: true })
+  }
 
   const filteredPubs = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -267,7 +289,7 @@ export default function InvestigacionPage() {
       />
 
       <div ref={bodyRef} className="mx-auto max-w-6xl 2xl:max-w-7xl px-5 py-12 sm:px-8 md:py-16">
-        {/* 1. Las actividades de investigación, en nuestras palabras... */}
+        {/* 1. Las actividades de investigación, en nuestras palabras… */}
         <section data-reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-gradient text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -277,14 +299,15 @@ export default function InvestigacionPage() {
               href="https://twitter.com/rommantono"
               target="_blank"
               rel="noreferrer"
+              translate="no"
               className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs text-zinc-200 transition-ui hover:border-accent/40 hover:text-accent"
             >
               X / Twitter · @rommantono
-              <ArrowUpRight className="size-3.5" />
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
 
-          {/* Entrevistas en medios impresos y radio */}
+          {/* Entrevistas en medios impresos y radio (con reproductor de audio directo) */}
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="hud rounded-2xl border border-line bg-surface/90 p-5">
               <p className="flex items-center gap-2 font-mono text-xs text-accent">
@@ -295,17 +318,17 @@ export default function InvestigacionPage() {
                 href={PRESS_AND_RADIO[0].url}
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-3 flex items-start justify-between gap-3 rounded-xl border border-line bg-ink/50 p-3.5 transition-ui hover:border-accent/40"
+                className="group mt-3 flex items-start justify-between gap-3 rounded-xl border border-line bg-ink/50 p-4 transition-ui hover:border-accent/40"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-zinc-100 group-hover:text-accent">
                     Entrevista a medios impresos locales
                   </p>
-                  <p className="mt-1 text-xs text-zinc-400">
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                     Capital Querétaro · Investigador de la UAQ diseña medicamentos contra enfermedades crónico-degenerativas
                   </p>
                 </div>
-                <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-zinc-500 group-hover:text-accent" />
+                <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-zinc-500 group-hover:text-accent" aria-hidden="true" />
               </a>
             </div>
 
@@ -314,66 +337,108 @@ export default function InvestigacionPage() {
                 <Headphones className="size-4" aria-hidden="true" />
                 Invitaciones a programas de radio
               </p>
-              <ul className="mt-3 space-y-2.5">
+              <ul className="mt-3 space-y-3">
                 {PRESS_AND_RADIO.slice(1).map((item) => (
-                  <li key={item.title}>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-start justify-between gap-3 rounded-xl border border-line bg-ink/50 px-3.5 py-2.5 transition-ui hover:border-accent/40"
-                    >
-                      <div>
-                        <p className="text-sm font-medium text-zinc-100 group-hover:text-accent">«{item.title}»</p>
+                  <li key={item.title} className="rounded-xl border border-line bg-ink/50 p-3.5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-zinc-100">«{item.title}»</p>
                         <p className="font-mono text-[11px] text-zinc-500">
                           {item.outlet} · {item.date}
                         </p>
                       </div>
-                      <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-zinc-500 group-hover:text-accent" />
-                    </a>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Abrir audio en nueva pestaña: ${item.title}`}
+                        className="shrink-0 rounded-md border border-line bg-surface p-1.5 text-zinc-400 transition-ui hover:border-accent/40 hover:text-accent"
+                      >
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
+                    <audio
+                      controls
+                      preload="none"
+                      src={item.url}
+                      aria-label={`Reproductor de audio: ${item.title}`}
+                      className="mt-3 h-9 w-full"
+                    >
+                      Tu navegador no soporta audio integrado.
+                    </audio>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* 6 Videos embebidos (reproducción bajo demanda en modal) */}
-          <div className="mt-8">
-            <h3 className="mb-4 flex items-center gap-2 text-xl font-semibold text-zinc-100">
-              <Video className="size-4 text-accent" aria-hidden="true" />
-              Videos, entrevistas y ponencias
-            </h3>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* 6 Videos reproducibles directamente en la página */}
+          <div className="mt-10">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-xl font-semibold text-zinc-100">
+                <Video className="size-4 text-accent" aria-hidden="true" />
+                Videos, entrevistas y ponencias
+              </h3>
+              <span className="font-mono text-xs text-zinc-500">Reproducción directa integrada</span>
+            </div>
+
+            <div className="grid gap-5 md:grid-cols-2">
               {RESEARCH_VIDEOS.map((video) => (
-                <MagicCard
+                <article
                   key={video.id}
-                  as="button"
-                  type="button"
-                  onClick={() => setActiveVideo(video)}
-                  className="hud group flex flex-col rounded-2xl border border-line bg-surface/90 p-5 text-left transition-ui hover:border-accent/40"
+                  className="hud flex flex-col overflow-hidden rounded-2xl border border-line bg-surface/95"
                 >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <span className="rounded-md border border-line bg-fg/[0.03] px-2 py-0.5 font-mono text-[11px] text-zinc-400">
-                      {video.platform}
-                    </span>
-                    <span className="inline-flex size-9 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-accent transition-ui group-hover:bg-accent group-hover:text-white">
-                      <Play className="size-4 translate-x-0.5" aria-hidden="true" />
-                    </span>
+                  <div className="viewport relative aspect-video w-full overflow-hidden border-b border-line bg-black">
+                    <iframe
+                      src={video.embedUrl}
+                      title={video.title}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
                   </div>
-                  <p className="mt-4 font-display text-lg font-semibold leading-snug text-zinc-100 group-hover:text-accent transition-ui">
-                    {video.title}
-                  </p>
-                  <span className="mt-auto pt-4 font-mono text-[11px] text-zinc-500">Ver video →</span>
-                </MagicCard>
+
+                  <div className="flex flex-1 flex-col justify-between gap-3 p-4 sm:p-5">
+                    <div>
+                      <span className="inline-block rounded-md border border-line bg-fg/[0.03] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                        {video.platform}
+                      </span>
+                      <h4 className="mt-2 font-display text-lg font-semibold leading-snug text-zinc-100">
+                        {video.title}
+                      </h4>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 border-t border-line/70 pt-3">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedVideo(video)}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-300 transition-ui hover:text-accent"
+                      >
+                        <Maximize2 className="size-3.5" aria-hidden="true" />
+                        Ver más grande
+                      </button>
+                      <a
+                        href={video.externalUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-xs text-zinc-500 transition-ui hover:text-accent"
+                      >
+                        Abrir en {video.platform}
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
 
           {/* Simposios en YouTube */}
-          <div className="mt-6 rounded-2xl border border-line bg-surface/80 p-5 sm:p-6">
+          <div className="mt-8 rounded-2xl border border-line bg-surface/80 p-5 sm:p-6">
             <h3 className="flex items-center gap-2 text-lg font-semibold text-zinc-100">
               <Tv className="size-4 text-rose-700" aria-hidden="true" />
-              Trabajos en Simposios "Tendencias en la búsqueda y desarrollo de fármacos"
+              Trabajos en Simposios «Tendencias en la búsqueda y desarrollo de fármacos»
             </h3>
             <ul className="mt-4 grid gap-3 md:grid-cols-3">
               {[...SYMPOSIA_STREAMS].reverse().map((s) => (
@@ -392,7 +457,7 @@ export default function InvestigacionPage() {
                     </div>
                     <span className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] text-zinc-500 group-hover:text-accent">
                       Ver en YouTube
-                      <ArrowUpRight className="size-3.5" />
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </span>
                   </a>
                 </li>
@@ -434,7 +499,7 @@ export default function InvestigacionPage() {
             investigación, se tiene la línea de <strong className="text-zinc-100">farmacología in silico de productos naturales</strong>.
           </p>
 
-          {/* Galería fotográfica de la página /main/research */}
+          {/* Galería fotográfica de /main/research */}
           <div className="mt-10">
             <div className="mb-4 flex items-end justify-between gap-4">
               <h3 className="text-xl font-semibold text-zinc-100">Galería del grupo de investigación</h3>
@@ -448,6 +513,7 @@ export default function InvestigacionPage() {
                   key={photo.src}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Ampliar: ${photo.alt}`}
                   className={`group relative aspect-[16/10] overflow-hidden rounded-xl border border-line focus-visible:ring-2 focus-visible:ring-accent ${
                     photo.contain ? 'bg-white p-1.5' : 'bg-surface'
                   }`}
@@ -455,6 +521,8 @@ export default function InvestigacionPage() {
                   <img
                     src={photo.src}
                     alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
                     loading="lazy"
                     className={`h-full w-full transition-transform duration-300 ease-[var(--ease-out)] can-hover:group-hover:scale-105 ${
                       photo.contain ? 'object-contain' : 'object-cover'
@@ -466,7 +534,7 @@ export default function InvestigacionPage() {
           </div>
         </section>
 
-        {/* 3. Publicaciones científicas desde la fundación del grupo (29 entradas completas) */}
+        {/* 3. Publicaciones científicas desde la fundación del grupo */}
         <section data-reveal className="mt-16 border-t border-line pt-12">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -479,14 +547,16 @@ export default function InvestigacionPage() {
             </div>
 
             <div className="relative w-full lg:w-80">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-500" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
               <input
+                name="publicaciones-search"
                 type="search"
+                autoComplete="off"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar por título, autor o revista…"
                 aria-label="Buscar publicaciones científicas"
-                className="h-10 w-full rounded-xl border border-line bg-surface pr-9 pl-10 text-sm text-zinc-100 placeholder:text-zinc-500 transition-ui focus:border-accent focus:outline-none"
+                className="h-10 w-full rounded-xl border border-line bg-surface pr-9 pl-10 text-sm text-zinc-100 placeholder:text-zinc-500 transition-ui focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
               />
               {query && (
                 <button
@@ -495,20 +565,21 @@ export default function InvestigacionPage() {
                   aria-label="Limpiar búsqueda"
                   className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-1 text-zinc-500 hover:text-zinc-100"
                 >
-                  <X className="size-3.5" />
+                  <X className="size-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
           </div>
 
           <div className="mt-5 mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por año">
               {YEAR_FILTERS.map((f) => (
                 <button
                   key={f.id}
                   type="button"
+                  aria-pressed={yearFilter === f.id}
                   onClick={() => setYearFilter(f.id)}
-                  className={`rounded-full border px-3 py-1 font-mono text-xs transition-ui ${
+                  className={`rounded-full border px-3 py-1 font-mono text-xs tabular-nums transition-ui ${
                     yearFilter === f.id
                       ? 'border-accent/40 bg-accent/10 text-accent'
                       : 'border-line bg-surface/60 text-zinc-400 hover:border-fg/20 hover:text-zinc-100'
@@ -518,15 +589,22 @@ export default function InvestigacionPage() {
                 </button>
               ))}
             </div>
-            <p className="font-mono text-xs text-zinc-500">
+            <p aria-live="polite" className="font-mono text-xs text-zinc-500 tabular-nums">
               {filteredPubs.length} {filteredPubs.length === 1 ? 'publicación' : 'publicaciones'}
             </p>
           </div>
 
           {filteredPubs.length === 0 ? (
             <div className="rounded-2xl border border-line bg-surface/60 p-8 text-center">
-              <BookOpenText className="mx-auto size-7 text-zinc-500" />
+              <BookOpenText className="mx-auto size-7 text-zinc-500" aria-hidden="true" />
               <p className="mt-2 text-sm text-zinc-300">No se encontraron publicaciones con «{query}».</p>
+              <button
+                type="button"
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="mt-4 rounded-lg border border-line px-3.5 py-1.5 text-xs font-medium text-accent transition-ui hover:border-accent/40"
+              >
+                Ver las 29 publicaciones
+              </button>
             </div>
           ) : (
             <ol className="space-y-3">
@@ -538,15 +616,15 @@ export default function InvestigacionPage() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs text-zinc-500">#{pub.id}</span>
-                        <span className="rounded-md bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent">
+                        <span className="font-mono text-xs text-zinc-500 tabular-nums">#{pub.id}</span>
+                        <span className="rounded-md bg-accent/10 px-2 py-0.5 font-mono text-xs font-medium text-accent tabular-nums">
                           {pub.year}
                         </span>
                         <span className="font-mono text-xs font-medium text-zinc-300 italic">{pub.journal}</span>
                         <span className="font-mono text-xs text-zinc-500">{pub.citation}</span>
                       </div>
 
-                      <h3 className="mt-2 text-lg font-semibold leading-snug text-zinc-100 group-hover:text-accent transition-ui">
+                      <h3 className="mt-2 text-lg font-semibold leading-snug text-zinc-100 transition-ui group-hover:text-accent">
                         <a href={pub.url} target="_blank" rel="noreferrer">
                           {pub.title}
                         </a>
@@ -561,10 +639,11 @@ export default function InvestigacionPage() {
                       href={pub.url}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`Leer artículo ${pub.id}: ${pub.title}`}
                       className="inline-flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg border border-line bg-fg/[0.02] px-3 font-mono text-xs text-zinc-200 transition-ui hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
                     >
                       Artículo
-                      <ArrowUpRight className="size-3.5" />
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
                   </div>
                 </li>
@@ -574,7 +653,7 @@ export default function InvestigacionPage() {
         </section>
       </div>
 
-      {activeVideo && <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />}
+      {expandedVideo && <VideoModal video={expandedVideo} onClose={() => setExpandedVideo(null)} />}
       {lightboxIndex !== null && (
         <GalleryModal
           index={lightboxIndex}

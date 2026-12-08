@@ -61,12 +61,16 @@ export default function ContactoPage() {
                   <img
                     src="/images/dr-romo.jpg"
                     alt="Dr. Antonio Romo-Mancillas"
+                    width={629}
+                    height={674}
                     className="aspect-[6/6.5] w-full rounded-lg object-cover"
                   />
                 </div>
                 <img
                   src="/images/dr-romo-clase.jpg"
                   alt="Dr. Antonio Romo-Mancillas en sesión académica"
+                  width={1280}
+                  height={654}
                   loading="lazy"
                   className="aspect-[16/9] w-full rounded-xl border border-line object-cover"
                 />
@@ -99,7 +103,7 @@ export default function ContactoPage() {
                               {deg.distinction}
                             </span>
                           )}
-                          <span className="font-mono text-xs font-medium text-accent">{deg.year}</span>
+                          <span className="font-mono text-xs font-medium text-accent tabular-nums">{deg.year}</span>
                         </div>
                       </li>
                     ))}
@@ -147,7 +151,12 @@ export default function ContactoPage() {
                     </button>
                   </div>
 
-                  <p className="mt-1.5 font-mono text-sm text-accent">{email}</p>
+                  <p translate="no" className="mt-1.5 font-mono text-sm text-accent">
+                    {email}
+                  </p>
+                  <span aria-live="polite" className="sr-only">
+                    {copied ? 'Correo copiado al portapapeles' : ''}
+                  </span>
                   <p className="mt-2 text-xs text-zinc-400">({CONTACT_INFO.emailNote})</p>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -219,6 +228,8 @@ export default function ContactoPage() {
               <img
                 src="/images/contacto-campus.jpg"
                 alt="Facultad de Química, Centro Universitario UAQ"
+                width={664}
+                height={716}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />

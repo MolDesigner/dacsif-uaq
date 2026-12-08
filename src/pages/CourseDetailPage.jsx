@@ -188,6 +188,8 @@ export default function CourseDetailPage({ courseId }) {
                     <img
                       src="/images/herramientas-curso.png"
                       alt="Herramientas computacionales para el curso de Diseño de Fármacos"
+                      width={712}
+                      height={400}
                       loading="lazy"
                       className="w-full rounded-lg object-contain"
                     />

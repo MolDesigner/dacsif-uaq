@@ -26,13 +26,13 @@ export const MEDIA = {
   reduce: '(prefers-reduced-motion: reduce)',
 }
 
-/* Revelado seguro para navegación SPA multipágina:
-   - Lo que ya está visible al abrir la ruta entra de inmediato sin esperar scroll.
-   - Lo que queda debajo del pliegue se revela suavemente con IntersectionObserver.
-   - Con prefers-reduced-motion todo queda visible de inmediato. */
+/* Revelado seguro para navegación SPA multipágina (siguiendo gsap-react):
+   - Lo visible al montar entra de inmediato.
+   - Lo diferido usa contextSafe() dentro de IntersectionObserver para que GSAP
+     revierta y limpie automáticamente cualquier tween al desmontar la ruta. */
 export function useReveal(scope) {
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const root = scope.current
       if (!root) return
       const items = gsap.utils.toArray('[data-reveal]', root)
@@ -66,6 +66,17 @@ export function useReveal(scope) {
 
       gsap.set(deferred, { y: 18, autoAlpha: 0 })
 
+      const revealBatch = contextSafe((entering) => {
+        gsap.to(entering, {
+          y: 0,
+          autoAlpha: 1,
+          duration: DUR.scroll,
+          ease: EASE.soft,
+          stagger: 0.07,
+          overwrite: true,
+        })
+      })
+
       const io = new IntersectionObserver(
         (entries) => {
           const entering = []
@@ -75,16 +86,7 @@ export function useReveal(scope) {
               io.unobserve(entry.target)
             }
           }
-          if (entering.length) {
-            gsap.to(entering, {
-              y: 0,
-              autoAlpha: 1,
-              duration: DUR.scroll,
-              ease: EASE.soft,
-              stagger: 0.07,
-              overwrite: true,
-            })
-          }
+          if (entering.length) revealBatch(entering)
         },
         { rootMargin: '0px 0px -2% 0px', threshold: 0.01 },
       )
