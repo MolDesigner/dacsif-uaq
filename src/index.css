@@ -44,17 +44,18 @@
   --viewport-line: rgb(30 58 95 / 0.06);
   --heading-from: #0f172a;
   --heading-to: #1e3a5f;
+  --hero-img-opacity: 0.72;
   --hero-scrim-x: linear-gradient(
     98deg,
-    rgb(6 12 24 / 0.78) 0%,
-    rgb(6 12 24 / 0.54) 48%,
-    rgb(6 12 24 / 0.22) 100%
+    rgb(10 18 32 / 0.80) 0%,
+    rgb(10 18 32 / 0.58) 50%,
+    rgb(10 18 32 / 0.34) 100%
   );
   --hero-fade-bottom: linear-gradient(
     180deg,
-    rgb(6 12 24 / 0.28) 0%,
-    rgb(6 12 24 / 0.08) 46%,
-    rgb(248 250 252 / 0.55) 82%,
+    rgb(10 18 32 / 0.24) 0%,
+    rgb(10 18 32 / 0.10) 42%,
+    rgb(248 250 252 / 0.52) 78%,
     #f8fafc 100%
   );
   --card-shadow:
@@ -93,17 +94,18 @@
   --viewport-line: rgb(120 170 255 / 0.05);
   --heading-from: #f4f8ff;
   --heading-to: #8ea3bd;
+  --hero-img-opacity: 0.68;
   --hero-scrim-x: linear-gradient(
     98deg,
-    rgb(5 8 15 / 0.82) 0%,
-    rgb(5 8 15 / 0.56) 48%,
-    rgb(5 8 15 / 0.24) 100%
+    rgb(5 8 15 / 0.84) 0%,
+    rgb(5 8 15 / 0.62) 50%,
+    rgb(5 8 15 / 0.36) 100%
   );
   --hero-fade-bottom: linear-gradient(
     180deg,
-    rgb(5 8 15 / 0.30) 0%,
-    rgb(5 8 15 / 0.10) 46%,
-    rgb(5 8 15 / 0.68) 82%,
+    rgb(5 8 15 / 0.28) 0%,
+    rgb(5 8 15 / 0.12) 42%,
+    rgb(5 8 15 / 0.68) 78%,
     #05080f 100%
   );
   --card-shadow:

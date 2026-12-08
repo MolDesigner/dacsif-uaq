@@ -50,7 +50,7 @@ export default function PageHero({
     <section ref={root} className="relative overflow-hidden">
       {/* Fotografía en alta resolución nítida y viva + velo editorial + fundido inferior al lienzo */}
       {hasPhoto && (
-        <div aria-hidden="true" data-hero-bg className="pointer-events-none absolute inset-0 select-none">
+        <div aria-hidden="true" data-hero-bg className="pointer-events-none absolute inset-0 bg-[#0b1322] select-none">
           <img
             src={image}
             alt=""
@@ -58,7 +58,8 @@ export default function PageHero({
             height={1080}
             fetchPriority="high"
             decoding="async"
-            className={`h-full w-full object-cover contrast-[1.04] saturate-[1.12] ${imagePosition}`}
+            style={{ opacity: 'var(--hero-img-opacity)' }}
+            className={`h-full w-full scale-[1.01] object-cover blur-[0.8px] saturate-[0.95] ${imagePosition}`}
           />
           <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-x)' }} />
           <div className="absolute inset-0" style={{ background: 'var(--hero-fade-bottom)' }} />
