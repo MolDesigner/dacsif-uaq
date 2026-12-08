@@ -24,8 +24,8 @@ export default function PageHero({
         if (image) {
           gsap.fromTo(
             '[data-hero-bg]',
-            { scale: 1.045, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.95, ease: EASE.soft },
+            { scale: 1.045, opacity: 0.2 },
+            { scale: 1, opacity: 1, duration: 0.9, ease: EASE.soft },
           )
         }
         gsap.fromTo(
@@ -39,15 +39,17 @@ export default function PageHero({
   )
 
   const paddingClass = large
-    ? 'pt-20 pb-16 sm:pt-28 sm:pb-24'
+    ? 'flex min-h-[340px] flex-col justify-center pt-16 pb-24 sm:min-h-[430px] sm:pt-24 sm:pb-28'
     : compact
-      ? 'pt-12 pb-12 sm:pt-16 sm:pb-14'
-      : 'pt-16 pb-14 sm:pt-22 sm:pb-18'
+      ? 'flex min-h-[230px] flex-col justify-center pt-10 pb-16 sm:min-h-[270px] sm:pt-14 sm:pb-20'
+      : 'flex min-h-[260px] flex-col justify-center pt-14 pb-20 sm:min-h-[320px] sm:pt-18 sm:pb-24'
+
+  const hasPhoto = Boolean(image)
 
   return (
     <section ref={root} className="relative overflow-hidden">
-      {/* Fotografía de alta resolución desvanecida al fondo */}
-      {image && (
+      {/* Fotografía en alta resolución nítida y viva + velo editorial + fundido inferior al lienzo */}
+      {hasPhoto && (
         <div aria-hidden="true" data-hero-bg className="pointer-events-none absolute inset-0 select-none">
           <img
             src={image}
@@ -56,47 +58,51 @@ export default function PageHero({
             height={1080}
             fetchPriority="high"
             decoding="async"
-            style={{ opacity: 'var(--hero-img-opacity)' }}
-            className={`h-full w-full object-cover saturate-[1.08] ${imagePosition}`}
+            className={`h-full w-full object-cover contrast-[1.04] saturate-[1.12] ${imagePosition}`}
           />
-          <div className="absolute inset-0" style={{ background: 'var(--hero-veil-x)' }} />
-          <div className="absolute inset-0" style={{ background: 'var(--hero-veil-y)' }} />
+          <div className="absolute inset-0" style={{ background: 'var(--hero-scrim-x)' }} />
+          <div className="absolute inset-0" style={{ background: 'var(--hero-fade-bottom)' }} />
         </div>
       )}
 
-      {/* Retícula atmosférica y halo sutil (sistema moldesigner-portfolio) */}
+      {/* Retícula sutil y destello espectral */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_75%_75%_at_75%_0%,black,transparent_78%)]"
+        className={`pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_75%_at_75%_0%,black,transparent_78%)] ${
+          hasPhoto ? 'opacity-35' : 'opacity-80'
+        }`}
       >
-        <FlickeringGrid />
+        <FlickeringGrid color={hasPhoto ? '125, 211, 252' : undefined} />
       </div>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-36 left-1/2 h-[420px] w-[min(880px,140vw)] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235/0.11),rgb(4_120_87/0.05)_55%,transparent)] blur-2xl"
-      />
 
       <div className={`relative mx-auto max-w-6xl 2xl:max-w-7xl px-5 sm:px-8 ${paddingClass}`}>
         {breadcrumbs.length > 0 && (
           <nav aria-label="Ruta de navegación" data-hero-item className="mb-4">
-            <ol className="flex flex-wrap items-center gap-1.5 font-mono text-xs text-zinc-500">
+            <ol
+              className={`flex flex-wrap items-center gap-1.5 font-mono text-xs ${
+                hasPhoto ? 'text-slate-200/80' : 'text-zinc-500'
+              }`}
+            >
               <li>
-                <Link to="/" className="transition-ui hover:text-accent">
+                <Link to="/" className={`transition-ui ${hasPhoto ? 'hover:text-white' : 'hover:text-accent'}`}>
                   Inicio
                 </Link>
               </li>
               {breadcrumbs.map((crumb, idx) => (
                 <Fragment key={crumb.label}>
                   <li aria-hidden="true">
-                    <ChevronRight className="size-3.5 text-zinc-600" />
+                    <ChevronRight className={`size-3.5 ${hasPhoto ? 'text-slate-300/60' : 'text-zinc-600'}`} />
                   </li>
                   <li>
                     {crumb.to && idx < breadcrumbs.length - 1 ? (
-                      <Link to={crumb.to} className="transition-ui hover:text-accent">
+                      <Link
+                        to={crumb.to}
+                        className={`transition-ui ${hasPhoto ? 'hover:text-white' : 'hover:text-accent'}`}
+                      >
                         {crumb.label}
                       </Link>
                     ) : (
-                      <span className="text-zinc-200">{crumb.label}</span>
+                      <span className={hasPhoto ? 'font-medium text-white' : 'text-zinc-200'}>{crumb.label}</span>
                     )}
                   </li>
                 </Fragment>
@@ -109,25 +115,36 @@ export default function PageHero({
           <span
             data-hero-item
             translate="no"
-            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1 pr-3.5 pl-2 font-mono text-xs text-zinc-300 backdrop-blur-md"
+            className={`inline-flex w-fit items-center gap-2 rounded-full border py-1 pr-3.5 pl-2 font-mono text-xs backdrop-blur-md ${
+              hasPhoto
+                ? 'border-white/20 bg-slate-950/50 text-slate-100'
+                : 'border-line bg-surface/80 text-zinc-300'
+            }`}
           >
             <span className="flex size-4 items-center justify-center">
-              <span className="size-1.5 rounded-full bg-accent" />
+              <span className={`size-1.5 rounded-full ${hasPhoto ? 'bg-sky-400' : 'bg-accent'}`} />
             </span>
             {badge}
           </span>
         )}
 
         {eyebrow && (
-          <p data-hero-item className="eyebrow">
-            <span className="text-accent">~/</span>
+          <p
+            data-hero-item
+            className={`font-mono text-[13px] ${hasPhoto ? 'text-slate-200/90' : 'eyebrow'}`}
+          >
+            <span className={hasPhoto ? 'text-sky-300' : 'text-accent'}>~/</span>
             {eyebrow}
           </p>
         )}
 
         <h1
           data-hero-item
-          className={`text-gradient mt-4 max-w-4xl pb-1 font-semibold tracking-tight text-balance ${
+          className={`mt-3.5 max-w-4xl pb-1 font-semibold tracking-tight text-balance ${
+            hasPhoto
+              ? 'text-white drop-shadow-[0_2px_22px_rgba(5,8,15,0.5)]'
+              : 'text-gradient'
+          } ${
             large
               ? 'text-4xl sm:text-6xl lg:text-[4rem] lg:leading-[1.06]'
               : compact
@@ -139,12 +156,23 @@ export default function PageHero({
         </h1>
 
         {subtitle && (
-          <p data-hero-item className="mt-4 max-w-2xl font-mono text-xs text-zinc-400 sm:text-sm">
+          <p
+            data-hero-item
+            className={`mt-3.5 max-w-2xl font-mono text-xs sm:text-sm ${
+              hasPhoto ? 'text-slate-100/90 drop-shadow-[0_1px_12px_rgba(5,8,15,0.65)]' : 'text-zinc-400'
+            }`}
+          >
             {subtitle}
           </p>
         )}
 
-        {large && <div data-hero-item className="spectrum-line mt-8 max-w-xs" aria-hidden="true" />}
+        {large && (
+          <div
+            data-hero-item
+            aria-hidden="true"
+            className="mt-7 h-0.5 max-w-xs rounded-full bg-gradient-to-r from-sky-400 via-emerald-300 to-transparent"
+          />
+        )}
       </div>
     </section>
   )
